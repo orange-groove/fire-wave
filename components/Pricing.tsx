@@ -60,29 +60,19 @@ export default function Pricing() {
     <Box bg="#0a0a0a" py={20} id="pricing">
       <Container maxW="container.xl">
         <Reveal>
-          <VStack spacing={16} align="stretch">
+          <VStack spacing={12} align="stretch">
             <VStack spacing={4} textAlign="center">
               <Heading as="h2" size="xl" color="white">
-                Recording Packages & Rates
+                Recording Packages
               </Heading>
               <Text color="gray.400" maxW="2xl">
-                Affordable production packages for musicians in Richmond Hill, Savannah, and Coastal
-                Georgia. Transparent pricing. Personalized sessions. Release-ready results.
+                Most artists choose a complete package — recording through mastering, with
+                transparent pricing for musicians in Coastal Georgia.
               </Text>
             </VStack>
 
             {/* Primary: Production packages */}
             <VStack spacing={8} align="stretch">
-              <VStack spacing={2} textAlign="center">
-                <Heading as="h3" size="lg" color="white">
-                  Production Packages
-                </Heading>
-                <Text color="gray.400" maxW="2xl" fontSize="sm">
-                  Most artists choose a complete package. Every package includes recording through
-                  mastering.
-                </Text>
-              </VStack>
-
               <SimpleGrid columns={{ base: 1, md: 3 }} spacing={6} w="full">
                 {productionPackages.map((pkg) => (
                   <Box
@@ -102,7 +92,7 @@ export default function Pricing() {
                   >
                     <VStack spacing={4} align="stretch" flex={1}>
                       <Box>
-                        <Heading as="h4" size="md" color="white">
+                        <Heading as="h3" size="md" color="white">
                           {pkg.name}
                         </Heading>
                         <Text color="gray.500" fontSize="sm" mt={1}>
@@ -149,8 +139,8 @@ export default function Pricing() {
                 border="1px solid"
                 borderColor="gray.800"
               >
-                <Heading as="h4" size="sm" color="white" mb={4}>
-                  Included with every production package
+                <Heading as="h3" size="sm" color="white" mb={4}>
+                  Included with every package
                 </Heading>
                 <SimpleGrid columns={{ base: 1, sm: 2 }} spacing={3}>
                   {packageIncludes.map((item) => (
@@ -169,7 +159,18 @@ export default function Pricing() {
             </VStack>
 
             {/* Secondary rates */}
-            <SimpleGrid columns={{ base: 1, lg: 2 }} spacing={6} w="full">
+            <VStack spacing={6} align="stretch">
+              <Text
+                color="gray.500"
+                fontSize="xs"
+                fontWeight="600"
+                letterSpacing="wider"
+                textTransform="uppercase"
+                textAlign="center"
+              >
+                Other rates
+              </Text>
+              <SimpleGrid columns={{ base: 1, lg: 2 }} spacing={6} w="full">
               {/* Hourly + mixing */}
               <Box
                 p={6}
@@ -327,6 +328,7 @@ export default function Pricing() {
                 </VStack>
               </Box>
             </SimpleGrid>
+            </VStack>
           </VStack>
         </Reveal>
       </Container>

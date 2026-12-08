@@ -15,6 +15,7 @@ import {
   Badge,
 } from '@chakra-ui/react'
 import { FaCheckCircle } from 'react-icons/fa'
+import { Guitar, Mic, Tent, type LucideIcon } from 'lucide-react'
 import Reveal from './Reveal'
 import { toCdnSrc } from '../lib/cloudflareImages'
 import {
@@ -26,7 +27,7 @@ import {
 
 interface Package {
   title: string
-  emoji: string
+  icon: LucideIcon
   price: string
   idealFor: string[]
   includes: string[]
@@ -39,7 +40,7 @@ const { liveSound } = servicePricing
 const packages: Package[] = [
   {
     title: 'Basic Event Package',
-    emoji: '🎤',
+    icon: Mic,
     price: startingAt(liveSound.basicStartingAt),
     idealFor: [
       'Solo artists',
@@ -57,7 +58,7 @@ const packages: Package[] = [
   },
   {
     title: 'Full Band Package',
-    emoji: '🎸',
+    icon: Guitar,
     price: startingAt(liveSound.fullBandStartingAt),
     idealFor: [
       'Rock / country / worship bands',
@@ -65,7 +66,7 @@ const packages: Package[] = [
       'Medium-sized events',
     ],
     includes: [
-      '24-channel digital console',
+      '32-channel digital console',
       '4 monitor mixes',
       'Drum mic kit',
       '5 vocal microphones',
@@ -77,7 +78,7 @@ const packages: Package[] = [
   },
   {
     title: 'Festival / Multi-Act Package',
-    emoji: '🎪',
+    icon: Tent,
     price: startingAt(liveSound.festivalStartingAt),
     idealFor: [
       'Multi-band lineups',
@@ -86,8 +87,8 @@ const packages: Package[] = [
       'Corporate events',
     ],
     includes: [
-      '24-channel digital console',
-      'Up to 24 inputs',
+      '32-channel digital console',
+      'Up to 32 inputs',
       'Multiple monitor mixes',
       'Dual drum kit capability',
       '8-channel DI rack',
@@ -182,8 +183,16 @@ export default function LiveSound() {
                 >
                 <VStack spacing={4} align="stretch" flex={1}>
                   {/* Package Header */}
-                  <HStack spacing={3}>
-                    <Text fontSize="2xl">{pkg.emoji}</Text>
+                  <HStack spacing={3} align="center">
+                    <Box
+                      color="brand.400"
+                      display="flex"
+                      alignItems="center"
+                      justifyContent="center"
+                      flexShrink={0}
+                    >
+                      <pkg.icon size={22} strokeWidth={1.75} aria-hidden />
+                    </Box>
                     <Heading as="h3" size="md" color="white">
                       {pkg.title}
                     </Heading>

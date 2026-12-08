@@ -23,7 +23,7 @@ const benefits = [
   {
     icon: FaCloudUploadAlt,
     title: 'Remote-Friendly',
-    description: 'Send us your tracks from anywhere. We work with artists across the country, not just Savannah.',
+    description: 'Send us your tracks from anywhere. We work with artists across the country.',
   },
   {
     icon: FaRedo,
@@ -66,7 +66,7 @@ const faqs = [
   },
   {
     question: 'Can you mix tracks I recorded somewhere else?',
-    answer: 'Absolutely. We mix tracks from home studios, other professional studios, and remote sessions all the time. As long as you can provide quality stems (individual track files), we can work with it. We\'ll let you know if there are any issues with your recordings before starting.',
+    answer: 'Absolutely. We can mix tracks from home studios, other professional studios, and remote sessions. As long as you can provide quality stems (individual track files), we can work with it. We\'ll let you know if there are any issues with your recordings before starting.',
   },
   {
     question: 'How do I send you my tracks for mixing?',
