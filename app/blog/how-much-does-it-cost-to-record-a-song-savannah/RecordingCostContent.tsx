@@ -91,7 +91,7 @@ export default function RecordingCostContent() {
                 Rates vary based on the size of the studio, available gear, and the engineer&apos;s experience.
               </Text>
               <Text>
-                At Fire Wave Sound, our standard rate is <strong>$40 per hour</strong> (2-hour minimum), with package options available for singles, EPs, and full projects.
+                At Fire Wave Sound, hourly recording is <strong>$60 per hour</strong>, with complete production packages for singles, EPs, and albums.
               </Text>
 
               {/* What Affects Cost */}

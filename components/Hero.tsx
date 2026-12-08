@@ -13,7 +13,7 @@ import {
   WrapItem,
   keyframes,
 } from '@chakra-ui/react'
-import { FaStar, FaDrum, FaMapMarkerAlt } from 'react-icons/fa'
+import { FaGoogle, FaDrum, FaMapMarkerAlt } from 'react-icons/fa'
 import Image from 'next/image'
 import { toCdnSrc } from '../lib/cloudflareImages'
 
@@ -94,8 +94,8 @@ export default function Hero() {
             lineHeight="1.1"
             sx={getAnimationStyle(0)}
           >
-            Savannah Recording Studio<br />
-            <Text as="span" color="brand.400">for Bands & Artists</Text>
+            <Text as="span" color="white">Come In With a Song.</Text><br />
+            <Text as="span" color="brand.400">Leave With a Record.</Text>
           </Heading>
 
           {/* Subheadline with location + services */}
@@ -106,7 +106,7 @@ export default function Hero() {
             maxW="2xl"
             sx={getAnimationStyle(0.1)}
           >
-            Professional recording, mixing, mastering, and live sound serving Savannah and Coastal Georgia.
+            Recording, mixing, mastering, and live sound for bands and independent artists across Greater Savannah.
           </Text>
 
           {/* CTAs */}
@@ -124,7 +124,7 @@ export default function Hero() {
               onClick={() => handleScrollTo('#contact')}
               w={{ base: 'full', sm: 'auto' }}
             >
-              Book Studio Time
+              Get a Project Quote
             </Button>
             <Button
               size="lg"
@@ -155,27 +155,23 @@ export default function Hero() {
             sx={getAnimationStyle(0.3)}
           >
             <WrapItem>
-              <HStack spacing={2}>
-                <HStack spacing={0.5} color="brand.400">
-                  <Icon as={FaStar} boxSize={3} />
-                  <Icon as={FaStar} boxSize={3} />
-                  <Icon as={FaStar} boxSize={3} />
-                  <Icon as={FaStar} boxSize={3} />
-                  <Icon as={FaStar} boxSize={3} />
-                </HStack>
-                <Text>Top-rated on Google</Text>
+              <HStack
+                as="a"
+                href="https://www.google.com/search?q=Fire+Wave+Sound+Richmond+Hill+GA+reviews"
+                target="_blank"
+                rel="noopener noreferrer"
+                spacing={2}
+                _hover={{ color: 'brand.400' }}
+                transition="color 0.2s"
+              >
+                <Icon as={FaGoogle} color="brand.400" />
+                <Text>Read Our Google Reviews</Text>
               </HStack>
             </WrapItem>
             <WrapItem>
               <HStack spacing={2}>
                 <Icon as={FaDrum} color="brand.400" />
                 <Text>Band-ready tracking room + live drum setup</Text>
-              </HStack>
-            </WrapItem>
-            <WrapItem>
-              <HStack spacing={2}>
-                <Icon as={FaMapMarkerAlt} color="brand.400" />
-                <Text>Serving Savannah, Richmond Hill, Pooler & Coastal GA</Text>
               </HStack>
             </WrapItem>
           </Wrap>

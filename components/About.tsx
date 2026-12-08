@@ -56,10 +56,11 @@ export default function About() {
             {/* Headline */}
             <VStack spacing={3} textAlign="center">
               <Heading as="h2" size="xl" color="white">
-                Musicians First. Results That Hit.
+                Musicians Working With Musicians
               </Heading>
               <Text color="gray.400" maxW="2xl">
-                We&apos;re not just engineers — we&apos;re players who understand what it takes to make a record that connects.
+                Fire Wave Sound is an independent studio with dedicated tracking and mixing spaces,
+                a comfortable recording environment, and personalized attention on every project.
               </Text>
             </VStack>
 
@@ -101,7 +102,8 @@ export default function About() {
               fontSize="md"
               lineHeight="tall"
             >
-              From tracking live drums in our band-ready room to delivering polished masters, Fire Wave Sound gives Savannah-area artists the tools and expertise to make music that sounds the way they imagined it.
+              From live drum tracking to release-ready masters, we help Savannah-area artists capture
+              strong performances and finish songs they are proud to share.
             </Text>
           </VStack>
         </Reveal>

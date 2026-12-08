@@ -17,6 +17,12 @@ import {
 import { FaCheckCircle } from 'react-icons/fa'
 import Reveal from './Reveal'
 import { toCdnSrc } from '../lib/cloudflareImages'
+import {
+  formatUSD,
+  liveSoundScopeNote,
+  servicePricing,
+  startingAt,
+} from '../lib/pricing'
 
 interface Package {
   title: string
@@ -28,11 +34,13 @@ interface Package {
   notes?: string[]
 }
 
+const { liveSound } = servicePricing
+
 const packages: Package[] = [
   {
     title: 'Basic Event Package',
     emoji: '🎤',
-    price: 'Starting at $400',
+    price: startingAt(liveSound.basicStartingAt),
     idealFor: [
       'Solo artists',
       'Acoustic duos',
@@ -45,12 +53,12 @@ const packages: Package[] = [
       'On-site engineer (up to 4 hours)',
       'Setup + teardown',
     ],
-    additionalHours: '$75/hr',
+    additionalHours: `${formatUSD(liveSound.basicAdditionalHourly)}/hr`,
   },
   {
     title: 'Full Band Package',
     emoji: '🎸',
-    price: 'Starting at $750',
+    price: startingAt(liveSound.fullBandStartingAt),
     idealFor: [
       'Rock / country / worship bands',
       'Multi-instrument acts',
@@ -65,16 +73,16 @@ const packages: Package[] = [
       'On-site engineer (up to 6 hours)',
       'Setup + teardown',
     ],
-    additionalHours: '$100/hr',
+    additionalHours: `${formatUSD(liveSound.fullBandAdditionalHourly)}/hr`,
   },
   {
     title: 'Festival / Multi-Act Package',
     emoji: '🎪',
-    price: 'Starting at $1,200',
+    price: startingAt(liveSound.festivalStartingAt),
     idealFor: [
       'Multi-band lineups',
-      'City events',
-      'Church festivals',
+      'Community events',
+      'Festivals',
       'Corporate events',
     ],
     includes: [
@@ -85,13 +93,13 @@ const packages: Package[] = [
       '8-channel DI rack',
       'Stage power & cabling',
       'IEM capability (if requested)',
-      'Professional event audio engineer',
+      'On-site audio engineer',
       'Pre-event planning + input list coordination',
       'Setup + teardown',
     ],
     notes: [
-      'Custom quotes based on: number of acts, stage size, duration, power requirements, additional tech staff',
-      'Events outside Savannah area may incur travel fees',
+      liveSoundScopeNote,
+      'Events outside the Savannah area may incur travel fees',
     ],
   },
 ]
@@ -117,7 +125,11 @@ export default function LiveSound() {
                 Live Sound & Event Production
               </Heading>
               <Text color="gray.400" maxW="2xl">
-                Professional live audio services for events and corporate functions throughout Savannah, and Coastal Georgia.
+                Live audio for events throughout Savannah and Coastal Georgia. Clear pricing,
+                practical setups, and an engineer on the console from load-in to teardown.
+              </Text>
+              <Text color="gray.500" maxW="2xl" fontSize="sm">
+                {liveSoundScopeNote}
               </Text>
             </VStack>
 

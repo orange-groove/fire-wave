@@ -1,18 +1,22 @@
 import { Metadata } from 'next'
 import MixingMasteringContent from './MixingMasteringContent'
 import { toAbsoluteCdnSrc } from '../../lib/cloudflareImages'
+import { servicePricing, startingAt } from '../../lib/pricing'
 
 const baseUrl = 'https://www.firewavesound.com'
 const canonical = `${baseUrl}/mixing-mastering-savannah`
 const ogImage = toAbsoluteCdnSrc('/og-board.jpg', baseUrl)
+const { mixing } = servicePricing
+
+const description = `Mixing and mastering in Savannah, GA. Mixing ${startingAt(mixing.mixStartingAt)} per song. Clear mixes for streaming and release — local or remote.`
 
 export const metadata: Metadata = {
   title: 'Mixing & Mastering in Savannah, GA | Fire Wave Sound',
-  description: 'Professional mixing and mastering services in Savannah, GA. Get radio-ready mixes that translate on every platform. Remote and in-person options available.',
+  description,
   keywords: ['mixing Savannah GA', 'mastering Savannah', 'mix engineer Savannah', 'mastering engineer Savannah', 'audio mixing services'],
   openGraph: {
     title: 'Mixing & Mastering in Savannah, GA | Fire Wave Sound',
-    description: 'Professional mixing and mastering services in Savannah, GA. Get radio-ready mixes that translate on every platform.',
+    description,
     url: canonical,
     siteName: 'Fire Wave Sound',
     images: [
@@ -29,7 +33,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Mixing & Mastering in Savannah, GA | Fire Wave Sound',
-    description: 'Professional mixing and mastering services in Savannah, GA. Get radio-ready mixes that translate on every platform.',
+    description,
     images: [ogImage],
   },
   alternates: {

@@ -1,6 +1,6 @@
 'use client'
 
-import { Box, Container, Heading, Text, VStack, SimpleGrid, Link as ChakraLink, HStack, Icon } from '@chakra-ui/react'
+import { Box, Container, Heading, Text, VStack, SimpleGrid, Link as ChakraLink, HStack, Icon, Button } from '@chakra-ui/react'
 import Link from 'next/link'
 import { FaDrum, FaMicrophone, FaMusic, FaCheckCircle } from 'react-icons/fa'
 import ServiceHero from '../../components/ServiceHero'
@@ -11,22 +11,30 @@ import FAQSection from '../../components/FAQSection'
 import FinalCTA from '../../components/FinalCTA'
 import Footer from '../../components/Footer'
 import Reveal from '../../components/Reveal'
+import {
+  drumMicCopy,
+  drumTrackingBullets,
+  perHour,
+  servicePricing,
+} from '../../lib/pricing'
+
+const { drumTracking } = servicePricing
 
 const benefits = [
   {
     icon: FaDrum,
-    title: 'Purpose-Built Drum Room',
-    description: 'Acoustically treated live room designed for natural, powerful drum sounds with proper decay.',
+    title: 'Dedicated Tracking Room',
+    description: 'A live room set up for natural drum sounds with room to place mics carefully around your kit.',
   },
   {
     icon: FaMicrophone,
-    title: 'Premium Mic Collection',
-    description: 'Industry-standard microphones for kick, snare, toms, and overheads—the full professional setup.',
+    title: 'Professional Mic Setup',
+    description: 'Audix, Shure, and RØDE microphones for kick, snare, toms, and overheads.',
   },
   {
     icon: FaMusic,
     title: 'Band-Ready Workflow',
-    description: 'Track with your full band or play to click and scratch tracks. We accommodate your process.',
+    description: 'Track with your full band or play to click and scratch tracks. We work with your process.',
   },
 ]
 
@@ -56,7 +64,7 @@ const steps = [
 const faqs = [
   {
     question: 'What makes Fire Wave a good choice for drum tracking in Savannah?',
-    answer: 'We record live drums in a dedicated tracking space that gives us the flexibility to shape the sound properly. We focus on tuning, mic placement, and getting tones right at the source instead of relying on heavy processing later. That approach consistently delivers drum tracks with punch, clarity, and headroom.',
+    answer: 'We record live drums in a dedicated tracking space with careful mic placement and attention to tuning and gain staging. The goal is solid, usable multitrack drums — not heavy processing later.',
   },
   {
     question: 'Do I need to bring my own drum kit?',
@@ -64,7 +72,7 @@ const faqs = [
   },
   {
     question: 'How long does a drum tracking session typically take?',
-    answer: 'Most bands book a half-day (4 hours) or full-day (8 hours) for drum tracking. A 4-hour session typically allows for setup, sound check, and tracking 3-5 songs depending on complexity. We require a 4-hour minimum for drum sessions.',
+    answer: `Drum tracking is ${perHour(drumTracking.hourly)} with a ${drumTracking.minimumHours}-hour minimum. Most prepared artists can complete several songs in a focused session. Final song count depends on setup, arrangement complexity, scratch tracks, drum tuning, and performance readiness.`,
   },
   {
     question: 'Can I track drums to click or scratch tracks?',
@@ -72,7 +80,7 @@ const faqs = [
   },
   {
     question: 'What microphones do you use for drum recording?',
-    answer: 'We use a combination of dynamic and condenser microphones on each part of the kit: dedicated kick mics (inside and outside), snare top and bottom, individual tom mics, and quality overhead condensers for cymbals and room sound. The specific mics depend on the sound we\'re going for.',
+    answer: 'We use professional Audix D-Series drum mics, Shure SM57s, a Shure drum mic package, RØDE NT5 condensers, and Audix condensers. Placement is tailored to your kit and the sound you want.',
   },
 ]
 
@@ -87,8 +95,8 @@ export default function DrumTrackingContent() {
       <ServiceHero
         title="Drum Tracking Studio"
         highlight="in Savannah, GA"
-        subtitle="Capture powerful, authentic drum sounds in a room built for live tracking. Premium mics, experienced engineering, killer tones."
-        ctaText="Book a Drum Session"
+        subtitle="Multitrack live drum recording in a dedicated tracking room. Professional Audix, Shure, and RØDE microphones with personalized session support."
+        ctaText="Ask About Drum Tracking"
         ctaHref="#contact"
         bgImage="/drums.jpg"
       />
@@ -193,11 +201,12 @@ export default function DrumTrackingContent() {
                 <VStack align="start" spacing={4} p={6} bg="#1a1a1a" rounded="lg" border="1px solid" borderColor="gray.800">
                   <Text color="white" fontWeight="600" fontSize="lg">Mics & Engineering</Text>
                   {[
-                    'Full drum mic kit (kick, snare, toms, OH)',
-                    'Quality preamps and converters',
-                    'Experienced drum engineer',
-                    'Multiple mic options per source',
-                    'Phase-aligned multi-track recording',
+                    'Audix D-Series drum microphones',
+                    'Shure SM57 microphones',
+                    'Shure drum microphone package',
+                    'RØDE NT5 condenser microphones',
+                    'Audix condenser microphones',
+                    'Multitrack recording with tailored mic placement',
                   ].map((item, idx) => (
                     <HStack key={idx} spacing={3}>
                       <Icon as={FaCheckCircle} color="brand.500" />
@@ -217,46 +226,48 @@ export default function DrumTrackingContent() {
       <Box bg="#0f0f0f" py={20}>
         <Container maxW="container.lg">
           <Reveal>
-            <VStack spacing={12}>
-              <Heading as="h2" size="xl" color="white" textAlign="center">
-                Drum Session Rates
-              </Heading>
+            <VStack spacing={10}>
+              <VStack spacing={3} textAlign="center">
+                <Heading as="h2" size="xl" color="white">
+                  Drum Tracking Rates
+                </Heading>
+                <Text color="gray.400" maxW="2xl">
+                  {drumMicCopy}
+                </Text>
+              </VStack>
 
-              <SimpleGrid columns={{ base: 1, md: 2 }} spacing={8} w="full">
-                <VStack
-                  p={8}
-                  bg="#1a1a1a"
-                  rounded="lg"
-                  border="1px solid"
-                  borderColor="gray.800"
-                  spacing={4}
-                  transition="all 0.3s ease"
-                  _hover={{ borderColor: 'brand.500' }}
-                >
-                  <Text color="white" fontWeight="600" fontSize="xl">Half-Day Session</Text>
-                  <Text color="brand.400" fontWeight="bold" fontSize="3xl">$200</Text>
-                  <Text color="gray.400" fontSize="sm" textAlign="center">4 hours — setup, sound check, and tracking 3-5 songs</Text>
+              <VStack
+                p={8}
+                bg="#1a1a1a"
+                rounded="lg"
+                border="1px solid"
+                borderColor="gray.800"
+                spacing={5}
+                w="full"
+                maxW="lg"
+                mx="auto"
+                align="stretch"
+              >
+                <HStack justify="space-between" align="baseline">
+                  <Text color="white" fontWeight="600" fontSize="xl">
+                    Drum Tracking
+                  </Text>
+                  <Text color="brand.400" fontWeight="bold" fontSize="3xl">
+                    {perHour(drumTracking.hourly)}
+                  </Text>
+                </HStack>
+                <VStack align="start" spacing={3}>
+                  {drumTrackingBullets.map((item) => (
+                    <HStack key={item} spacing={3} align="flex-start">
+                      <Icon as={FaCheckCircle} color="brand.500" mt={1} />
+                      <Text color="gray.400">{item}</Text>
+                    </HStack>
+                  ))}
                 </VStack>
-
-                <VStack
-                  p={8}
-                  bg="#1a1a1a"
-                  rounded="lg"
-                  border="1px solid"
-                  borderColor="gray.800"
-                  spacing={4}
-                  transition="all 0.3s ease"
-                  _hover={{ borderColor: 'brand.500' }}
-                >
-                  <Text color="white" fontWeight="600" fontSize="xl">Full-Day Lockout</Text>
-                  <Text color="brand.400" fontWeight="bold" fontSize="3xl">$375</Text>
-                  <Text color="gray.400" fontSize="sm" textAlign="center">8 hours — full album tracking or complex sessions</Text>
-                </VStack>
-              </SimpleGrid>
-
-              <Text color="gray.500" fontSize="sm" textAlign="center">
-                4-hour minimum for drum sessions. Additional setup time may apply for complex mic configurations.
-              </Text>
+                <Button as={Link} href="/#contact" variant="brand" size="md" w="full">
+                  Ask About Drum Tracking
+                </Button>
+              </VStack>
             </VStack>
           </Reveal>
         </Container>
@@ -264,13 +275,11 @@ export default function DrumTrackingContent() {
 
       <FAQSection faqs={faqs} />
 
-      {/* <TestimonialsSection /> */}
-
       <FinalCTA
         title="Ready to Track Drums?"
-        subtitle="Book a session at Fire Wave Sound and capture the drum sounds your music deserves. Serving bands from Savannah, Richmond Hill, and all of Coastal Georgia."
-        primaryCta={{ text: 'Book Your Session', href: '/#contact' }}
-        secondaryCta={{ text: 'View Full Pricing', href: '/#pricing' }}
+        subtitle="Plan a drum session at Fire Wave Sound in Richmond Hill. Serving bands from Savannah, Pooler, and Coastal Georgia."
+        primaryCta={{ text: 'Ask About Drum Tracking', href: '/#contact' }}
+        secondaryCta={{ text: 'View Recording Rates', href: '/#pricing' }}
       />
 
       <Footer />

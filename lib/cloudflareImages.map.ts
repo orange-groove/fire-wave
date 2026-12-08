@@ -28,7 +28,6 @@ export const CF_PUBLIC_IMAGE_ID_MAP: Record<string, string> = {
   "/rehearsal-6.png": "734d3f2e-e7a6-4b14-e6d9-c4f5c454b600",
   "/rehearsal-7.png": "05a8a0a7-db80-440b-c416-6fcee74b1a00",
   "/room_1.jpg": "9b9215d6-8db5-449a-ac8a-204b7208d200",
-  "/room_2.jpg": "86e9f68a-8dc3-40ad-ef07-c48ae40d5200",
   "/room_3.jpg": "aae9739f-e94e-40a9-9770-bd4c1c5d7300",
   "/room_4.jpg": "c002371e-7011-4b2d-40f3-c0d6b3f7d100",
   "/sipid_14.jpg": "ab353d58-4e69-46d6-d96d-3ed51c606600",
@@ -58,6 +57,7 @@ Referenced images not found in Cloudflare Images (by filename):
 - /icon-192.png
 - /og-board.jpg
 - /orange-groove-mark.png
+- /room_2.jpg
 
 To resolve these, upload the missing files to Cloudflare Images using the same filename,
 or manually add entries here mapping "/filename.ext" -> "<cloudflare-image-id>".

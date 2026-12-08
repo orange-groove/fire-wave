@@ -59,13 +59,13 @@
     {
       "id": 1,
       "title": "Audio Recording",
-      "description": "Professional recording sessions in our acoustically treated studio. We capture the perfect take with premium microphones and equipment.",
+      "description": "Recording sessions in our dedicated studio space. Careful mic placement, collaborative tracking, and a comfortable room to perform in.",
       "icon": "FaMicrophone"
     },
     {
       "id": 2,
       "title": "Mixing",
-      "description": "Expert mixing services to balance and enhance your tracks. We bring clarity and depth to your music with precision and creativity.",
+      "description": "Balanced, clear mixes shaped around your song — not presets. Built to translate on phones, cars, and speakers.",
       "icon": "FaMusic"
     },
     {
@@ -103,8 +103,11 @@
       "category": "Microphones",
       "items": [
         "WA U-86 Condenser Mic",
-        "Audix Drum Mic Set",
-        "Shure SM-57 Dynamic Mics"
+        "Audix D-Series Drum Mics",
+        "Shure SM-57 Dynamic Mics",
+        "Shure Drum Microphone Package",
+        "RØDE NT5 Condenser Mics",
+        "Audix Condenser Mics"
       ]
     },
     {

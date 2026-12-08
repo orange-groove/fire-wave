@@ -78,14 +78,16 @@ export default function ImageCarousel({
   const sliderSettings = {
     dots: true,
     infinite: true,
-    speed: 800,
+    speed: 250,
     slidesToShow: Math.min(slidesToShow, images.length),
     slidesToScroll: 1,
     autoplay,
     autoplaySpeed: 4000,
     pauseOnHover: true,
     arrows: true,
-    cssEase: 'ease-in-out',
+    // Allow rapid arrow clicks without waiting for the previous slide animation
+    waitForAnimate: false,
+    cssEase: 'cubic-bezier(0.25, 0.1, 0.25, 1)',
     responsive: [
       {
         breakpoint: 1024,

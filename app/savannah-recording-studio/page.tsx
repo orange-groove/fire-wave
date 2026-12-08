@@ -1,18 +1,22 @@
 import { Metadata } from 'next'
 import SavannahRecordingStudioContent from './SavannahRecordingStudioContent'
 import { toAbsoluteCdnSrc } from '../../lib/cloudflareImages'
+import { formatUSD, perHour, servicePricing } from '../../lib/pricing'
 
 const baseUrl = 'https://www.firewavesound.com'
 const canonical = `${baseUrl}/savannah-recording-studio`
 const ogImage = toAbsoluteCdnSrc('/og-board.jpg', baseUrl)
+const { recording } = servicePricing
+
+const description = `Independent recording studio near Savannah, GA. Production packages from ${formatUSD(recording.single)}. Hourly recording ${perHour(recording.hourly)}. Live drum tracking, mixing, and mastering in Richmond Hill.`
 
 export const metadata: Metadata = {
   title: 'Savannah Recording Studio | Fire Wave Sound (Bands & Artists)',
-  description: 'Professional recording studio in Savannah, GA. Band-ready live room with drum tracking, vocal booths, and full production services. Book studio time today.',
+  description,
   keywords: ['Savannah recording studio', 'recording studio Savannah GA', 'studio time Savannah', 'band recording Savannah', 'live drum recording'],
   openGraph: {
     title: 'Savannah Recording Studio | Fire Wave Sound',
-    description: 'Professional recording studio in Savannah, GA. Band-ready live room with drum tracking, vocal booths, and full production services.',
+    description,
     url: canonical,
     siteName: 'Fire Wave Sound',
     images: [
@@ -29,7 +33,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Savannah Recording Studio | Fire Wave Sound',
-    description: 'Professional recording studio in Savannah, GA. Band-ready live room with drum tracking, vocal booths, and full production services.',
+    description,
     images: [ogImage],
   },
   alternates: {

@@ -8,26 +8,28 @@ import BenefitsRow from '../../components/BenefitsRow'
 import HowItWorks from '../../components/HowItWorks'
 import ImageSection from '../../components/ImageSection'
 import FAQSection from '../../components/FAQSection'
-import TestimonialsSection from '../../components/TestimonialsSection'
 import FinalCTA from '../../components/FinalCTA'
 import Footer from '../../components/Footer'
 import Reveal from '../../components/Reveal'
+import { formatUSD, packageScopeNote, perHour, servicePricing } from '../../lib/pricing'
+
+const { recording } = servicePricing
 
 const benefits = [
   {
     icon: FaDrum,
     title: 'Band-Ready Live Room',
-    description: 'Spacious tracking room designed for full band sessions with premium acoustics and isolation.',
+    description: 'Dedicated tracking space for full-band sessions and live drum recording.',
   },
   {
     icon: FaMicrophone,
-    title: 'Pro-Grade Signal Chain',
-    description: 'Industry-standard preamps, compressors, and converters for pristine audio capture.',
+    title: 'Professional Recording Gear',
+    description: 'Reliable microphones, interfaces, and monitoring for clear, usable tracks.',
   },
   {
     icon: FaClock,
-    title: 'Flexible Scheduling',
-    description: 'Book hourly sessions, half-days, or full lockouts to fit your project timeline and budget.',
+    title: 'Clear Package Pricing',
+    description: 'Complete singles, EPs, and albums with transparent rates — or hourly when you need it.',
   },
 ]
 
@@ -57,23 +59,23 @@ const steps = [
 const faqs = [
   {
     question: 'What makes Fire Wave Sound different from other Savannah recording studios?',
-    answer: 'Fire Wave Sound is built specifically for bands and artists who want to capture authentic performances. Our live room is designed for full band tracking with live drums, and our engineer understands how to get the sounds that translate to streaming platforms. We focus on efficiency and collaboration, not running up hours.',
+    answer: 'Fire Wave Sound is an independent studio built for bands and artists who want personalized attention. We offer dedicated tracking and mixing spaces, a collaborative workflow, and complete production packages with transparent pricing.',
   },
   {
     question: 'How much does it cost to record at your Savannah studio?',
-    answer: 'Studio time is $60/hour, with discounted rates for half-day ($200/4hrs) and full-day lockouts ($375/8hrs). We also offer project packages starting at $400 for a single release that includes tracking, editing, mixing, and mastering. Contact us for a custom quote based on your project scope.',
+    answer: `Hourly recording is ${perHour(recording.hourly)}. Most artists choose a production package: Single Release ${formatUSD(recording.single)}, 4-Song EP ${formatUSD(recording.ep)}, or 8-Song Album ${formatUSD(recording.album)}. Packages include recording, editing, vocal tuning where needed, mixing, mastering, and up to three revision rounds. ${packageScopeNote}`,
   },
   {
     question: 'Can I record live drums at your studio?',
-    answer: 'Absolutely. Drum tracking is one of our specialties. Our live room is acoustically treated for natural drum sounds, and we have a premium mic collection including kick, snare, toms, and overhead microphones. Many bands come specifically for our drum sounds.',
+    answer: 'Yes. We offer dedicated multitrack drum tracking with professional Audix, Shure, and RØDE microphones. Mic placement is tailored to your kit and the sound you want.',
   },
   {
     question: 'Do I need to bring my own equipment?',
-    answer: 'Bring your instruments and any gear you\'re comfortable with. We provide microphones, preamps, a drum kit (if needed), guitar/bass amps, and all recording equipment. If you have specific gear preferences, let us know in advance and we can accommodate.',
+    answer: 'Bring your instruments and any gear you\'re comfortable with. We provide microphones, a drum kit (if needed), and the recording setup. If you have specific gear preferences, let us know in advance.',
   },
   {
     question: 'How do I book a session at your Savannah recording studio?',
-    answer: 'The easiest way is to use our contact form or email us directly. Let us know your project type, estimated timeline, and preferred dates. We typically respond within 24 hours and can often accommodate sessions within a week of booking.',
+    answer: 'Use the contact form or email us with your project type, timeline, and preferred dates. We\'ll reply with a clear plan and quote.',
   },
 ]
 
@@ -88,8 +90,8 @@ export default function SavannahRecordingStudioContent() {
       <ServiceHero
         title="Savannah Recording Studio"
         highlight="for Bands & Artists"
-        subtitle="Professional recording studio serving Savannah, Richmond Hill, and Coastal Georgia. Band-ready live room, expert engineering, and results that translate."
-        ctaText="Book Studio Time"
+        subtitle="Independent recording studio serving Savannah, Richmond Hill, and Coastal Georgia. Dedicated tracking space, collaborative sessions, and affordable production packages."
+        ctaText="Get a Project Quote"
         ctaHref="#contact"
         bgImage="/hero-bg.jpg"
       />
@@ -105,16 +107,16 @@ export default function SavannahRecordingStudioContent() {
                 Professional Recording Near Savannah
               </Heading>
               <Text color="gray.400" fontSize="lg" lineHeight="tall">
-                If you&apos;re looking for a professional recording studio near Savannah, Fire Wave Sound offers the space, gear, and engineering to capture performances the right way.
+                Fire Wave Sound is an independent recording studio near Savannah offering dedicated tracking and mixing spaces, professional recording equipment, and personalized attention on every project.
               </Text>
               <Text color="gray.400" fontSize="lg" lineHeight="tall">
-                Located in Richmond Hill, just minutes from Savannah, our studio is built for real musicians. Whether you&apos;re tracking a full band, cutting live drums, recording vocals, or building an acoustic record from the ground up, we provide a focused environment designed for serious work.
+                Located in Richmond Hill, just minutes from Savannah, the studio is built for real musicians. Whether you&apos;re tracking a full band, cutting live drums, recording vocals, or finishing a mix, you get a comfortable, focused environment without the big-studio markup.
               </Text>
               <Text color="gray.400" fontSize="lg" lineHeight="tall">
-                We believe great records start with great performances. That means proper mic placement, tuned rooms, attention to detail, and sessions that move efficiently without killing the vibe. No rushed setups. No guesswork. Just clean signal paths and results that translate.
+                Strong records start with strong performances. We take time with mic placement, dial in sounds carefully, and keep sessions collaborative so you can stay locked into the music.
               </Text>
               <Text color="gray.400" fontSize="lg" lineHeight="tall">
-                We regularly work with rock bands, country artists, singer-songwriters, and independent acts throughout Coastal Georgia. If you&apos;re ready to make something that sounds as powerful as it feels in the room, we&apos;re ready to help you do it.
+                We work with rock bands, country artists, singer-songwriters, and independent acts throughout Coastal Georgia. If you want release-ready recordings with transparent pricing, we&apos;re ready to help.
               </Text>
               <Box pt={4}>
                 <Text color="gray.500" fontSize="md">
@@ -172,12 +174,12 @@ export default function SavannahRecordingStudioContent() {
 
               <SimpleGrid columns={{ base: 1, md: 2, lg: 3 }} spacing={8} w="full">
                 {[
-                  { icon: FaDrum, title: 'Live Drum Tracking', desc: 'Capture powerful, authentic drum sounds in our acoustically-designed live room.' },
-                  { icon: FaMicrophone, title: 'Vocal Recording', desc: 'Isolated vocal booth with premium mics and preamps for polished vocal takes.' },
+                  { icon: FaDrum, title: 'Live Drum Tracking', desc: 'Multitrack drums in a dedicated tracking room with Audix, Shure, and RØDE microphones.' },
+                  { icon: FaMicrophone, title: 'Vocal Recording', desc: 'Focused vocal sessions with careful mic placement and a relaxed room vibe.' },
                   { icon: FaMusic, title: 'Full Band Sessions', desc: 'Track together as a band for natural energy and tighter performances.' },
                   { icon: FaHeadphones, title: 'Overdubs & Layering', desc: 'Add guitars, keys, vocals, and any additional layers your song needs.' },
-                  { icon: FaUsers, title: 'Producer Collaboration', desc: 'Work with our engineer to shape arrangements and capture your vision.' },
-                  { icon: FaClock, title: 'Flexible Booking', desc: 'Hourly, half-day, and full-day rates to match your project and budget.' },
+                  { icon: FaUsers, title: 'Collaborative Production', desc: 'Work with a musician-engineer to shape arrangements and finish songs.' },
+                  { icon: FaClock, title: 'Package or Hourly', desc: `Complete packages from ${formatUSD(recording.single)}, or ${perHour(recording.hourly)} when you need session time.` },
                 ].map((service, idx) => (
                   <VStack
                     key={idx}
@@ -204,13 +206,11 @@ export default function SavannahRecordingStudioContent() {
 
       <FAQSection faqs={faqs} />
 
-      {/* <TestimonialsSection /> */}
-
       <FinalCTA
         title="Ready to Record?"
-        subtitle="Book your session at Fire Wave Sound and let's make something you're proud of. Serving Savannah, Richmond Hill, Pooler, and all of Coastal Georgia."
-        primaryCta={{ text: 'Book Studio Time', href: '/#contact' }}
-        secondaryCta={{ text: 'View Pricing', href: '/#pricing' }}
+        subtitle="Tell us about your songs and timeline. We'll map a clear package or session plan. Serving Savannah, Richmond Hill, Pooler, and Coastal Georgia."
+        primaryCta={{ text: 'Get a Project Quote', href: '/#contact' }}
+        secondaryCta={{ text: 'View Recording Rates', href: '/#pricing' }}
       />
 
       <Footer />

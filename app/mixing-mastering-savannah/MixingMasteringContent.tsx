@@ -7,10 +7,12 @@ import ServiceHero from '../../components/ServiceHero'
 import BenefitsRow from '../../components/BenefitsRow'
 import HowItWorks from '../../components/HowItWorks'
 import FAQSection from '../../components/FAQSection'
-import TestimonialsSection from '../../components/TestimonialsSection'
 import FinalCTA from '../../components/FinalCTA'
 import Footer from '../../components/Footer'
 import Reveal from '../../components/Reveal'
+import { formatUSD, servicePricing, startingAt } from '../../lib/pricing'
+
+const { mixing } = servicePricing
 
 const benefits = [
   {
@@ -60,7 +62,7 @@ const faqs = [
   },
   {
     question: 'How much does mixing and mastering cost in Savannah?',
-    answer: 'Mixing is $150 per song, or $125/song for EPs and albums (5+ songs). Mastering is typically included in our project packages, or available separately. Contact us for a custom quote based on your project size and complexity.',
+    answer: `Mixing ${startingAt(mixing.mixStartingAt)} per song, or ${formatUSD(mixing.epAlbumPerSong)}/song for EPs and albums (${mixing.epAlbumMinimumSongs}+ songs). Up to ${mixing.revisionRounds} reasonable revision rounds are included. Extensive editing, vocal tuning, or restoration is quoted by scope. Mastering is included in production packages or available separately.`,
   },
   {
     question: 'Can you mix tracks I recorded somewhere else?',
@@ -82,8 +84,8 @@ export default function MixingMasteringContent() {
       <ServiceHero
         title="Mixing & Mastering"
         highlight="in Savannah, GA"
-        subtitle="Professional mixing and mastering that makes your music radio-ready. Local expertise, remote-friendly workflow."
-        ctaText="Get Started"
+        subtitle="Clear, balanced mixes and masters for streaming and release. Local studio workflow with remote-friendly options."
+        ctaText="Get a Project Quote"
         ctaHref="#contact"
         bgImage="/board.jpg"
       />
@@ -144,7 +146,7 @@ export default function MixingMasteringContent() {
                 We include revisions because collaboration matters — but we also guide the process so decisions move forward, not in circles.
               </Text>
               <Text color="gray.400" fontSize="lg" lineHeight="tall">
-                If you&apos;re ready for your music to compete sonically with what&apos;s coming out of Nashville and Atlanta, let&apos;s build a mix that stands up anywhere.
+                If you want a mix that feels clear, punchy, and true to the song — on phones, cars, and speakers — let&apos;s dig into your tracks.
               </Text>
             </VStack>
           </Reveal>
@@ -173,9 +175,8 @@ export default function MixingMasteringContent() {
                     'EQ and frequency management',
                     'Compression and dynamics processing',
                     'Reverb, delay, and spatial effects',
-                    'Vocal tuning and timing correction',
-                    'Drum editing and enhancement',
-                    'Up to 3 revision rounds',
+                    'Up to 3 reasonable revision rounds',
+                    'Extensive editing or restoration quoted by scope',
                   ].map((item, idx) => (
                     <HStack key={idx} spacing={3}>
                       <Icon as={FaCheckCircle} color="brand.500" />
@@ -230,8 +231,8 @@ export default function MixingMasteringContent() {
                   _hover={{ borderColor: 'brand.500' }}
                 >
                   <Text color="white" fontWeight="600" fontSize="xl">Per Song</Text>
-                  <Text color="brand.400" fontWeight="bold" fontSize="3xl">$150</Text>
-                  <Text color="gray.400" fontSize="sm" textAlign="center">Full mixing with revisions</Text>
+                  <Text color="brand.400" fontWeight="bold" fontSize="3xl">{startingAt(mixing.mixStartingAt)}</Text>
+                  <Text color="gray.400" fontSize="sm" textAlign="center">Mixing with up to {mixing.revisionRounds} revision rounds</Text>
                 </VStack>
 
                 <VStack
@@ -245,13 +246,13 @@ export default function MixingMasteringContent() {
                   _hover={{ borderColor: 'brand.500' }}
                 >
                   <Text color="white" fontWeight="600" fontSize="xl">EP/Album Rate</Text>
-                  <Text color="brand.400" fontWeight="bold" fontSize="3xl">$125<Text as="span" fontSize="lg">/song</Text></Text>
-                  <Text color="gray.400" fontSize="sm" textAlign="center">5+ songs, bulk discount</Text>
+                  <Text color="brand.400" fontWeight="bold" fontSize="3xl">{formatUSD(mixing.epAlbumPerSong)}<Text as="span" fontSize="lg">/song</Text></Text>
+                  <Text color="gray.400" fontSize="sm" textAlign="center">{mixing.epAlbumMinimumSongs}+ songs after file review</Text>
                 </VStack>
               </SimpleGrid>
 
               <Text color="gray.500" fontSize="sm" textAlign="center">
-                Mastering included with project packages or available separately. Contact us for a custom quote.
+                Extensive editing or restoration quoted by scope. Mastering included with production packages or available separately.
               </Text>
             </VStack>
           </Reveal>
@@ -259,8 +260,6 @@ export default function MixingMasteringContent() {
       </Box>
 
       <FAQSection faqs={faqs} />
-
-      {/* <TestimonialsSection /> */}
 
       <FinalCTA
         title="Ready to Get Your Music Mixed?"

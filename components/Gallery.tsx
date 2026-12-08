@@ -25,7 +25,6 @@ const studioImages = [
   { src: '/guitars.jpg', alt: 'Guitars' },
   { src: '/mic.jpg', alt: 'Microphone' },
   { src: '/room_1.jpg', alt: 'Studio Room' },
-  { src: '/room_2.jpg', alt: 'Recording Space' },
   { src: '/room_3.jpg', alt: 'Live Room' },
   { src: '/room_4.jpg', alt: 'Studio View' },
 ]

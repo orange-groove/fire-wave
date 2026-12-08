@@ -11,8 +11,13 @@ yarn dev
 
 ### Contact form
 
-- `RESEND_API_KEY`
-- `CONTACT_EMAIL` (optional)
+- `RESEND_API_KEY` (required)
+- `CONTACT_EMAIL` (required — inbox that receives form submissions)
+- `RESEND_FROM_EMAIL` (optional — defaults to `Fire Wave <noreply@firewavesound.com>`)
+
+**Important:** The `from` domain must be verified in Resend (`https://resend.com/domains`).
+If `firewavesound.com` is not verified, Resend returns 403 and the form cannot deliver email.
+After verifying DNS, redeploy/restart so production picks up a working key/from address.
 
 ### Google Reviews section
 

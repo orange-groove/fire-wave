@@ -179,7 +179,7 @@ export default function Footer() {
             Made with love by Orange Groove Solutions
             <Box as="span" display="inline-block" verticalAlign="middle" ms={2} pb={6}>
               <Image
-                src={toCdnSrc('/orange-groove-mark.png')}
+                src="/orange-groove-mark.png"
                 alt=""
                 width={50}
                 height={50}

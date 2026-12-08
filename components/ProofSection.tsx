@@ -16,17 +16,17 @@ const proofItems = [
   {
     image: '/drums.jpg',
     title: 'Live Drum Tracking',
-    description: 'Full kit recording with premium mics',
+    description: 'Multitrack drums with Audix, Shure, and RØDE mics',
   },
   {
     image: '/mic.jpg',
     title: 'Vocal Sessions',
-    description: 'Isolated booth, pro-grade signal chain',
+    description: 'Focused vocal tracking in a comfortable room',
   },
   {
     image: '/board.jpg',
     title: 'Mixing & Production',
-    description: 'Polished mixes that translate everywhere',
+    description: 'Clear mixes built for streaming and live play',
   },
 ]
 

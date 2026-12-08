@@ -7,10 +7,12 @@ import ServiceHero from '../../components/ServiceHero'
 import BenefitsRow from '../../components/BenefitsRow'
 import HowItWorks from '../../components/HowItWorks'
 import FAQSection from '../../components/FAQSection'
-import TestimonialsSection from '../../components/TestimonialsSection'
 import FinalCTA from '../../components/FinalCTA'
 import Footer from '../../components/Footer'
 import Reveal from '../../components/Reveal'
+import { liveSoundScopeNote, servicePricing, startingAt } from '../../lib/pricing'
+
+const { liveSound } = servicePricing
 
 const benefits = [
   {
@@ -60,7 +62,7 @@ const faqs = [
   },
   {
     question: 'How much does live sound cost for an event in Savannah?',
-    answer: 'Our packages start at $600 for basic events (solo artists, small gatherings) and scale up based on your needs. Full band packages start at $1,200, and festival/multi-act events start at $2,000. Every quote is customized to your specific requirements—contact us for a free estimate.',
+    answer: `Basic events ${startingAt(liveSound.basicStartingAt)}, full band ${startingAt(liveSound.fullBandStartingAt)}, and festival/multi-act ${startingAt(liveSound.festivalStartingAt)}. ${liveSoundScopeNote}`,
   },
   {
     question: 'Do you provide all the equipment, or do I need to rent separately?',
@@ -190,15 +192,15 @@ export default function LiveSoundSavannahContent() {
                   Live Sound Packages
                 </Heading>
                 <Text color="gray.400" maxW="2xl">
-                  Transparent pricing, no surprises
+                  {liveSoundScopeNote}
                 </Text>
               </VStack>
 
               <SimpleGrid columns={{ base: 1, md: 3 }} spacing={8} w="full">
                 {[
-                  { title: 'Basic Event', price: 'Starting at $300', desc: 'Solo artists, acoustic duos, small private events, speaking engagements' },
-                  { title: 'Full Band', price: 'Starting at $550', desc: 'Rock/country/worship bands, multi-instrument acts, medium events' },
-                  { title: 'Festival', price: 'Starting at $900', desc: 'Multi-band lineups, city events, large festivals, corporate events' },
+                  { title: 'Basic Event', price: startingAt(liveSound.basicStartingAt), desc: 'Solo artists, acoustic duos, small private events, speaking engagements' },
+                  { title: 'Full Band', price: startingAt(liveSound.fullBandStartingAt), desc: 'Rock, country, worship bands, multi-instrument acts, and medium-sized events' },
+                  { title: 'Festival & Multi-Act', price: startingAt(liveSound.festivalStartingAt), desc: 'Multi-band lineups, community events, festivals, and corporate events' },
                 ].map((pkg, idx) => (
                   <VStack
                     key={idx}
@@ -229,8 +231,6 @@ export default function LiveSoundSavannahContent() {
       </Box>
 
       <FAQSection faqs={faqs} />
-
-      {/* <TestimonialsSection /> */}
 
       <FinalCTA
         title="Let's Make Your Event Sound Amazing"

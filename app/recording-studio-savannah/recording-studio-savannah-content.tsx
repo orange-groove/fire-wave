@@ -67,7 +67,7 @@ export default function RecordingStudioSavannahContent() {
                   A workflow that respects your time: clear inputs, quick resets, and decisions made early.
                 </ListItem>
                 <ListItem>
-                  Easy scheduling for weekend bands and working musicians—hourly, half-day, or lockout.
+                  Flexible scheduling for weekend bands and working musicians — packages or hourly sessions.
                 </ListItem>
               </UnorderedList>
               <Text color="gray.500" fontSize="md">

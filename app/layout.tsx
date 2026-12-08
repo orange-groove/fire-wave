@@ -32,7 +32,7 @@ const logoImage = toAbsoluteCdnSrc("/logo.png", baseUrl);
 
 export const metadata: Metadata = {
   title: "Fire Wave Sound | Savannah Recording Studio & Live Sound (Richmond Hill, GA)",
-  description: "Professional recording studio serving Savannah & Richmond Hill, GA. Band-ready live drum tracking, mixing, mastering, and live sound services.",
+  description: "Independent recording studio in Richmond Hill serving Savannah & Coastal Georgia. Affordable production packages, live drum tracking, mixing, mastering, and live sound.",
   keywords: ["Savannah recording studio", "Richmond Hill GA", "live sound", "mixing", "mastering", "drum tracking", "Coastal Georgia", "audio production", "bands"],
   authors: [{ name: "Fire Wave Sound" }],
   creator: "Fire Wave Sound",
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Fire Wave Sound | Savannah Recording Studio & Live Sound",
-    description: "Professional recording studio serving Savannah & Richmond Hill, GA. Band-ready live drum tracking, mixing, mastering, and live sound services.",
+    description: "Independent recording studio in Richmond Hill serving Savannah & Coastal Georgia. Affordable production packages, live drum tracking, mixing, mastering, and live sound.",
     url: baseUrl,
     siteName: "Fire Wave Sound",
     images: [
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: "Fire Wave Sound | Savannah Recording Studio & Live Sound",
-    description: "Professional recording studio serving Savannah & Richmond Hill, GA. Band-ready live drum tracking, mixing, mastering, and live sound services.",
+    description: "Independent recording studio in Richmond Hill serving Savannah & Coastal Georgia. Affordable production packages, live drum tracking, mixing, mastering, and live sound.",
     images: [ogImage],
     creator: '@firewavestudio',
   },
@@ -122,7 +122,7 @@ export default function RootLayout({
               "@id": baseUrl,
               "name": "Fire Wave Sound",
               "alternateName": "Fire Wave Sound",
-              "description": "Savannah recording studio serving Richmond Hill, GA. Professional band-ready live drum tracking, mixing, mastering, and live sound services for artists throughout Coastal Georgia.",
+              "description": "Independent recording studio in Richmond Hill, GA serving Savannah and Coastal Georgia. Recording packages, live drum tracking, mixing, mastering, and live sound.",
               "url": baseUrl,
               "logo": logoImage,
               "image": ogImage,
@@ -162,7 +162,7 @@ export default function RootLayout({
                     "itemOffered": {
                       "@type": "Service",
                       "name": "Live Drum Tracking",
-                      "description": "Band-ready tracking room for live drums and full band recording"
+                      "description": "Dedicated tracking room for live drums and full band recording"
                     }
                   },
                   {
@@ -170,7 +170,7 @@ export default function RootLayout({
                     "itemOffered": {
                       "@type": "Service",
                       "name": "Mixing & Mastering",
-                      "description": "Professional mixing and mastering for streaming and radio"
+                      "description": "Mixing and mastering for streaming and release"
                     }
                   },
                   {
